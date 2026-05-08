@@ -1,0 +1,81 @@
+========================================
+COPY-PASTE DEZE COMMANDO'S
+========================================
+
+Stap 1: Ga naar de juiste directory
+------------------------------------
+cd C:\Users\Ezgi.Esen\Downloads\todo-app\backend
+
+
+Stap 2: Verwijder oude venv (als die bestaat)
+----------------------------------------------
+rmdir /s /q venv
+
+
+Stap 3: Maak nieuwe venv
+-------------------------
+python -m venv venv
+
+
+Stap 4: Activeer venv
+---------------------
+venv\Scripts\activate.bat
+
+
+Stap 5: Installeer packages één voor één
+-----------------------------------------
+python -m pip install Flask==3.0.0
+python -m pip install Flask-CORS==4.0.0
+python -m pip install Flask-SQLAlchemy==3.1.1
+python -m pip install pytest==7.4.3
+python -m pip install pytest-cov==4.1.0
+python -m pip install coverage==7.3.2
+
+
+Stap 6: Test of het werkt
+--------------------------
+python -c "import flask; print('Flask OK')"
+
+
+Stap 7: Start de app
+--------------------
+python app.py
+
+
+========================================
+OF GEBRUIK ÉÉN COMMANDO (ALLES TEGELIJK)
+========================================
+
+python -m pip install Flask==3.0.0 Flask-CORS==4.0.0 Flask-SQLAlchemy==3.1.1 pytest==7.4.3 pytest-cov==4.1.0 coverage==7.3.2
+
+
+========================================
+ALS JE NOG STEEDS "TOEGANG GEWEIGERD" KRIJGT
+========================================
+
+Probeer dit (installeer zonder venv):
+--------------------------------------
+python -m pip install --user Flask==3.0.0
+python -m pip install --user Flask-CORS==4.0.0
+python -m pip install --user Flask-SQLAlchemy==3.1.1
+python -m pip install --user pytest==7.4.3
+python -m pip install --user pytest-cov==4.1.0
+python -m pip install --user coverage==7.3.2
+
+Dan kun je de app starten zonder venv:
+python app.py
+
+
+========================================
+VERIFICATIE
+========================================
+
+Test of alles geïnstalleerd is:
+python -c "import flask, flask_cors, flask_sqlalchemy, pytest; print('Alles OK!')"
+
+
+========================================
+TESTS DRAAIEN
+========================================
+
+python -m pytest test_app.py -v
